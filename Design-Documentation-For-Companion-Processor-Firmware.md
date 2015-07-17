@@ -41,13 +41,9 @@ This section contains the major tasks that are carried out at the very beginning
 ### Execution Flow:
 
 1. Enable both power supplies for the companion processor (CP_BATPWR_nEN = 0;  CP_USBPWR_nEN = 0;)
-
     ![](https://drive.google.com/uc?id=0B-vV81AxHSyfNVFDNkU5ZTVWZTA)
-
 2. Switch off the main power switches (CP_PWR_nEN = 1;)
-
     ![](https://drive.google.com/uc?id=0B-vV81AxHSyfRF9IZXhTVldxZzg)
-
 3. Initialize MP power status to off
 4. Initialize System Status = false, GPIO stable = false
 5. Connect USB switch to TPS65950 (CP_USBOTG_S = 0;)
@@ -56,42 +52,34 @@ This section contains the major tasks that are carried out at the very beginning
 7. Long beep sound
 8. Init timerA
 9. Get battery level depending on battery voltage
-
     |                       Level                      |    Limits   (Volt)    |                   |
-    |:------------------------------------------------:|:---------------------:|:-----------------:|
+    |--------------------------------------------------|-----------------------|-------------------|
     |                                                  |    Low   (>)          |    High   (<=)    |
     |    BAT_LEVEL_SHORT_CCT                           |    -                  |    2.7            |
     |    BAT_LEVEL_DEAD                                |    2.7                |    3.1            |
     |    BAT_LEVEL_WEAK                                |    3.1                |    3.3            |
     |    BAT_LEVEL_GOOD                                |    3.3                |    4.15           |
     |    BAT_FULL (Function returns BAT_LEVEL_GOOD)    |    4.15               |    -              |
-
 10. Select action according to battery level
-
     |           Level           |        Action       |
-    |:-------------------------:|:-------------------:|
+    |---------------------------|---------------------|
     |    BAT_LEVEL_SHORT_CCT    |    Go to step 11    |
     |    BAT_LEVEL_DEAD         |    Go to step 11    |
     |    BAT_LEVEL_WEAK         |    Go to step 11    |
     |    BAT_LEVEL_GOOD         |    Go to step 13    |
     |    BAT_FULL               |    Go to step 13    |
-
 11. 3 Medium beeps
 12. Wait in low power mode 4 until the charger is detected (CP_VBUS_OTG_DET == FALSE)
 13. Enable charger section option 1 and 2(CP_CHRG_PWRON = 1;)
-
     ![](https://drive.google.com/uc?id=0B-vV81AxHSyfbksxNmZ4Ym1tOGs)
-
-    14. Configure power switch interrupts
-    15. Wait for power switch Off to On transition
-    16. Medium length beep sound
-    17. Switch on the main power switches (Android boot-up starts)
-    18. Init timerB, keypad, BRD
-    19. Enable 3.3V to 1.8V level translators (P8.5 of CP)
-
+14. Configure power switch interrupts
+15. Wait for power switch Off to On transition
+16. Medium length beep sound
+17. Switch on the main power switches (Android boot-up starts)
+18. Init timerB, keypad, BRD
+19. Enable 3.3V to 1.8V level translators (P8.5 of CP)
     ![](https://drive.google.com/uc?id=0B-vV81AxHSyfUm50VU9xeWFWd3M)
-
-    20. Main loop
+20. Main loop
 
 ### MAIN LOOP
 
