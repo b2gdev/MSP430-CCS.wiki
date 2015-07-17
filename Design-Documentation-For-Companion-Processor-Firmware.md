@@ -106,6 +106,7 @@ Two pins are used to identify the status of the MP
 TimerA interrupt runs at every 8 sec. Major function of this timer is handling charging, therefore it depends on the charger option used on the board.
 * Charger option 1 - BQ24150A
 ![](https://drive.google.com/uc?id=0B-vV81AxHSyfN3NtbjA1enpPckU)
+
 * Charger option 2 - BQ24160
 ![](https://drive.google.com/uc?id=0B-vV81AxHSyfQjdaOUdrY1phZkU)
 
