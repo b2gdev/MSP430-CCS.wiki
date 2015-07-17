@@ -167,3 +167,13 @@ Given below are the LMPs used by CP.
 |    LMP1      |    CPU off<br>Interrupts on<br>timerB on (SMCLK on)<br>timerA on (ACLK on)        |    MP is suspend &   Power switch is on                                            |    Main loop      |    TimerB             |
 |    LMP3      |    CPU off<br>Interrupts on<br>timerB off (SMCLK off)<br>timerA on (ACLK on)      |    MP is suspend &   Power switch is off<br>Or<br>MP is off&   Charger is plugged    |    Main loop      |    Power switch On    |
 |    LPM4      |    CPU off<br>Interrupts on<br>timerB off (SMCLK off)<br>timerA off (ACLK off)    |    MP is off &   Charger not plugged                                               |    Main loop      |    Power switch On    |
+
+## 10. BEEP CODES
+
+## NOTES
+* Power status of MP is traced using status variableCC_Pwr_Status. Same status variable is used for power updates of BRD. Power statuses are listed below
+  * Active
+  * Middle
+  * Suspend
+  * Off
+
