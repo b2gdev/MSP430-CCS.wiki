@@ -116,9 +116,8 @@ Braille keypad is read by TimerB. At every two runs of TimerB (8 ms), keypad is 
 
 1. Read all 9 Braille keys when MP is not off  and PWR_SW is on
 2. Read row 0 - Volume up, Volume Down, except on the following cases
-
-    a. MP is off
-    b. MP is suspend and PWR_SW is off
+  1. MP is off
+  2. MP is suspend and PWR_SW is off
 3. Read the following when MP is not off  and PWR_SW is on 
 
     a. Row 0 - Navigation right key  
