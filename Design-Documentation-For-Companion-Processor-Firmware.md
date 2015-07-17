@@ -134,7 +134,7 @@ SPI commands that are received from MP are buffered to SPI_1_ReceiveBuffer at SP
 |    Command                |    Actions                                                                 |    Packet    |
 |---------------------------|----------------------------------------------------------------------------|--------------|
 |    MSP430 get status      |    Send Firmware version                                                   |    0x04      |
-|    Get keypad status      |    Send KEYPAD_MainKeys<br>BRD_CursorKeysBlock_1, BRD_CursorKeysBlock_2    |    0x0C      |
+|    Get keypad status      |    Send KEYPAD_MainKeys<br>BRD_CursorKeysBlock_1<br>BRD_CursorKeysBlock_2  |    0x0C      |
 |    Write to display       |    Write to BRD, Send ACK                                                  |    0x01      |
 |    Get charger status     |    Send fuel gauge status                                                  |    0x06      |
 |    Power status update    |    Update Pwr_CC_Pwr_Status_Update, Send ACK                               |    0x01      |
@@ -151,8 +151,8 @@ Power switch interrupt is defined on both falling and rising edges of the power 
 
 |    Situation                                                 |    Actions                                                               |
 |--------------------------------------------------------------|--------------------------------------------------------------------------|
-|    MP power status is not active &   Off to On transition    |    Exit LPM   Send 100ms pulse to TP   Beep if MP power status is off    |
-|    MP power status is active &   On to Off transition        |    Exit LPM   Send 100ms pulse to TP                                     |
+|    MP power status is not active &   Off to On transition    |    Exit LPM<br>Send 100ms pulse to TP<br>Beep if MP power status is off    |
+|    MP power status is active &   On to Off transition        |    Exit LPM<br>Send 100ms pulse to TP                                     |
 |    MP power status is suspend &   On to Off transition       |    Exit LPM                                                              |
 
 ## 8. CHARGER DETECT INTERRUPT
