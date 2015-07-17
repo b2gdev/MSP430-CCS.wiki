@@ -51,17 +51,15 @@ This section contains the major tasks that are carried out at the very beginning
 3. Initialize MP power status to off
 4. Initialize System Status = false, GPIO stable = false
 5. Connect USB switch to TPS65950 (CP_USBOTG_S = 0;)
-
     ![](https://drive.google.com/uc?id=0B-vV81AxHSyfaEhiYVhyYUtIYXM)
-
 6. Init ADC
 7. Long beep sound
 8. Init timerA
 9. Get battery level depending on battery voltage
 
     |                       Level                      |    Limits   (Volt)    |                   |
-    |:------------------------------------------------:|:---------------------:|-------------------|
-    |                                                  |       Low   (>)       |    High   (<=)    |
+    |:------------------------------------------------:|:---------------------:|:-----------------:|
+    |                                                  |    Low   (>)          |    High   (<=)    |
     |    BAT_LEVEL_SHORT_CCT                           |    -                  |    2.7            |
     |    BAT_LEVEL_DEAD                                |    2.7                |    3.1            |
     |    BAT_LEVEL_WEAK                                |    3.1                |    3.3            |
