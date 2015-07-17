@@ -52,6 +52,7 @@ This section contains the major tasks that are carried out at the very beginning
 7. Long beep sound
 8. Init timerA
 9. Get battery level depending on battery voltage
+
     |                       Level                      |    Limits   (Volt)    |                   |
     |--------------------------------------------------|-----------------------|-------------------|
     |                                                  |    Low   (>)          |    High   (<=)    |
@@ -61,6 +62,8 @@ This section contains the major tasks that are carried out at the very beginning
     |    BAT_LEVEL_GOOD                                |    3.3                |    4.15           |
     |    BAT_FULL (Function returns BAT_LEVEL_GOOD)    |    4.15               |    -              |
 10. Select action according to battery level
+
+
     |           Level           |        Action       |
     |---------------------------|---------------------|
     |    BAT_LEVEL_SHORT_CCT    |    Go to step 11    |
@@ -78,6 +81,7 @@ This section contains the major tasks that are carried out at the very beginning
 17. Switch on the main power switches (Android boot-up starts)
 18. Init timerB, keypad, BRD
 19. Enable 3.3V to 1.8V level translators (P8.5 of CP)
+
     ![](https://drive.google.com/uc?id=0B-vV81AxHSyfUm50VU9xeWFWd3M)
 20. Main loop
 
