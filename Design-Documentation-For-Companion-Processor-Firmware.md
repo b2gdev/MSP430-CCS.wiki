@@ -1,6 +1,6 @@
 The objective of this document is to give a high level overview about the firmware of the companion processor. This document has been organized under the following key topics.
 
-1. Clock setup
+[1. Clock setup](1. Clock setup)
 2. Start Sequence
 3. OMAP status pins
 4. TimerA functions
@@ -86,6 +86,7 @@ This section contains the major tasks that are carried out at the very beginning
 20. Main loop
 
 ### MAIN LOOP
+
     ![](https://drive.google.com/uc?id=0B-vV81AxHSyfN0ktUWRsbnlNS1U)
 
 ## 3. OMAP STATUS PINS
@@ -180,4 +181,3 @@ Given below are the LMPs used by CP.
   * Middle
   * Suspend
   * Off
-
