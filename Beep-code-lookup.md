@@ -15,6 +15,6 @@ by  default.  If  needed,  they  need  to  be  enabled  at  compile  time  via  
 | 4 long beeps | Four 1s beeps - System is about to restart |
 | 5 short beeps | Five 20ms beeps - Temperature related fault (Charger Option 2) * |
 
-\* This beeps will only be heard if ‘#define ENABLE_CHRG_TONE’ was set 
+\* These beeps will only be heard if ‘#define ENABLE_CHRG_TONE’ was set 
 
-^ This beeps may not be heard due to I2C related issues with Charger option 1 
+^ These beeps may not be heard due to I2C related issues with Charger option 1 
