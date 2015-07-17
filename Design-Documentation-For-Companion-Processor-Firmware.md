@@ -86,6 +86,7 @@ This section contains the major tasks that are carried out at the very beginning
 20. Main loop
 
 ### MAIN LOOP
+
     ![](https://drive.google.com/uc?id=0B-vV81AxHSyfN0ktUWRsbnlNS1U)
 
 ## 3. OMAP STATUS PINS
@@ -100,4 +101,4 @@ Two pins are used to identify the status of the MP
     |    Android running                           |    Up               |
     |    Android Shut down                         |    Down             |
 
-* OMAP status 2 - Indicates a software reboot. This pin is up during the power down phase of asoftware reboot.
+* OMAP status 2 - Indicates a software reboot. This pin is up during the power down phase of a software reboot.
