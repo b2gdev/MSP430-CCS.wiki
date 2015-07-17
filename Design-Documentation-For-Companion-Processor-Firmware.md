@@ -134,7 +134,7 @@ SPI commands that are received from MP are buffered to SPI_1_ReceiveBuffer at SP
 |    Command                |    Actions                                                                 |    Packet    |
 |---------------------------|----------------------------------------------------------------------------|--------------|
 |    MSP430 get status      |    Send Firmware version                                                   |    0x04      |
-|    Get keypad status      |    Send KEYPAD_MainKeys,   BRD_CursorKeysBlock_1, BRD_CursorKeysBlock_2    |    0x0C      |
+|    Get keypad status      |    Send KEYPAD_MainKeys<br>BRD_CursorKeysBlock_1, BRD_CursorKeysBlock_2    |    0x0C      |
 |    Write to display       |    Write to BRD, Send ACK                                                  |    0x01      |
 |    Get charger status     |    Send fuel gauge status                                                  |    0x06      |
 |    Power status update    |    Update Pwr_CC_Pwr_Status_Update, Send ACK                               |    0x01      |
