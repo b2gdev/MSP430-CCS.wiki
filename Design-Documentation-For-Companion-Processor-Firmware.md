@@ -75,11 +75,11 @@ This section contains the major tasks that are carried out at the very beginning
 
     |           Level           |        Action       |
     |---------------------------|---------------------|
-    |    BAT_LEVEL_SHORT_CCT    |    Go to step [11](11)    |
-    |    BAT_LEVEL_DEAD         |    Go to step [11](11)    |
-    |    BAT_LEVEL_WEAK         |    Go to step [11] (11)   |
-    |    BAT_LEVEL_GOOD         |    Go to step [13](13)    |
-    |    BAT_FULL               |    Go to step [13](13)    |
+    |    BAT_LEVEL_SHORT_CCT    |    Go to step 11    |
+    |    BAT_LEVEL_DEAD         |    Go to step 11    |
+    |    BAT_LEVEL_WEAK         |    Go to step 11    |
+    |    BAT_LEVEL_GOOD         |    Go to step 13    |
+    |    BAT_FULL               |    Go to step 13    |
 11. 3 Medium beeps
 12. Wait in low power mode 4 until the charger is detected (CP_VBUS_OTG_DET == FALSE)
 13. Enable charger section option 1 and 2(CP_CHRG_PWRON = 1;)
