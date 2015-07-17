@@ -119,10 +119,9 @@ Braille keypad is read by TimerB. At every two runs of TimerB (8 ms), keypad is 
   1. MP is off
   2. MP is suspend and PWR_SW is off
 3. Read the following when MP is not off  and PWR_SW is on 
-
-    a. Row 0 - Navigation right key  
-    b. Row 1 -Navigate Left, Navigate Down, Navigate OK
-    c. Row 2 - Navigate UP, Forward, Backward
+  1. Row 0 - Navigation right key  
+  2. Row 1 -Navigate Left, Navigate Down, Navigate OK
+  3. Row 2 - Navigate UP, Forward, Backward
 
 In order to get a valid key, keys are sampled (buffered) at every read of Braille keypad. Buffer is analyzedafter filling it to check weather a key is really pressed.If a certain key is present in the buffer for more than 75% of the entries it is taken as a valid key(If all keys are pressed it is not taken as a valid key).
 TP power on pin (CC_CP_PWRON) is also handled by TimerB. Other than on power switch toggle, pulses are sent to TP power on (CC_CP_PWRON) pin on the instances mentioned below (When keypad is active).
