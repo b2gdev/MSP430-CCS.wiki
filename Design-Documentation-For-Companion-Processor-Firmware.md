@@ -59,3 +59,17 @@ This section contains the major tasks that are carried out at the very beginning
 |    BAT_LEVEL_WEAK                                |    3.1                |    3.3            |
 |    BAT_LEVEL_GOOD                                |    3.3                |    4.15           |
 |    BAT_FULL (Function returns BAT_LEVEL_GOOD)    |    4.15               |    -              |
+
+10. Select action according to battery level
+11. 3 Medium beeps
+12. Wait in low power mode 4 until the charger is detected (CP_VBUS_OTG_DET == FALSE)
+13. Enable charger section option 1 and 2(CP_CHRG_PWRON = 1;)
+![](https://03157cf9e2cb3689f9db95dc8161062874a021a5.googledrive.com/secure/ACc40b3Ft85h8kqR06LRrpFQxeX1y_5FfXCjv210MLEtAU0m4m76u5gf95IjewZODi5d9a4eyNwOWCRpg6D2cDZRQ-1WNkGa-qud491_xun0m27UJ5OpinhRDaviEyPFypqN3VtMgpCIHkhJUAI_EhVQ5-T0ymS4uFrQi_OGUIFDnZDZRVyC1NrketKvL5CFrb5dCQ2bYV4ZPIIh6LaNZzPWwi5ft3bEw18dx5KYeqZU1MQd8K5fxsUrPdMUpZhduuLXxV5mIZeXeJIq-VWAsc0bbgCcX06jx2CWW4PAjRd3CkRxUKuxd5gH6EnhEzMwIANszc6whlnoaTBKXl0kHayTUGtEsL1PJyRacU92rpZkI4J7lvuFSSzmWEB176eEHhzl4USsko_IYJsL7VLxHLkVH_HtwSwiEYsxw9X4WBZJjrehn7sJPdq30Jgj-reqL6rS1t2YE0uzipLBNZgBBDYYK0r0fYUQI2OIXbmFMkD25AS-NmbJUFKhy9C3QXWZ3jxqyL8vMJWDefWZpuaXIUNOwuQtEgFr1NaCJ731sm31gAO44fl7cPVnoc4Qf0H8nguYFln6PX_U/host/0B-vV81AxHSyffjBqdUkxQjZaMFA2V0NTMnZXbUE4dXdYNTZVMUlZVHRWQlFfRW5LY3p4NVk/Step13.png)
+14. Configure power switch interrupts
+15. Wait for power switch Off to On transition
+16. Medium length beep sound
+17. Switch on the main power switches (Android boot-up starts)
+18. Init timerB, keypad, BRD
+19. Enable 3.3V to 1.8V level translators (P8.5 of CP)
+![](https://03157cf9e2cb3689f9db95dc8161062874a021a5.googledrive.com/secure/ACc40b3Ft85h8kqR06LRrpFQxeX1y_5FfXCjv210MLEtAU0m4m76u5gf95IjewZODi5d9a4eyNwOWCRpg6D2cDZRQ-1WNkGa-qud491_xun0m27UJ5OpinhRDaviEyPFypqN3VtMgpCIHkhJUAI_EhVQ5-T0ymS4uFrQi_OGUIFDnZDZRVyC1NrketKvL5CFrb5dCQ2bYV4ZPIIh6LaNZzPWwi5ft3bEw18dx5KYeqZU1MQd8K5fxsUrPdMUpZhduuLXxV5mIZeXeJIq-VWAsc0bbgCcX06jx2CWW4PAjRd3CkRxUKuxd5gH6EnhEzMwIANszc6whlnoaTBKXl0kHayTUGtEsL1PJyRacU92rpZkI4J7lvuFSSzmWEB176eEHhzl4USsko_IYJsL7VLxHLkVH_HtwSwiEYsxw9X4WBZJjrehn7sJPdq30Jgj-reqL6rS1t2YE0uzipLBNZgBBDYYK0r0fYUQI2OIXbmFMkD25AS-NmbJUFKhy9C3QXWZ3jxqyL8vMJWDefWZpuaXIUNOwuQtEgFr1NaCJ731sm31gAO44fl7cPVnoc4Qf0H8nguYFln6PX_U/host/0B-vV81AxHSyffjBqdUkxQjZaMFA2V0NTMnZXbUE4dXdYNTZVMUlZVHRWQlFfRW5LY3p4NVk/Step19.png)
+20. Main loop
