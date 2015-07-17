@@ -1,6 +1,6 @@
 The objective of this document is to give a high level overview about the firmware of the companion processor. This document has been organized under the following key topics.
 
-[1. Clock setup](1. Clock setup)
+[1. Clock setup](## 1. CLOCK SETUP)
 2. Start Sequence
 3. OMAP status pins
 4. TimerA functions
