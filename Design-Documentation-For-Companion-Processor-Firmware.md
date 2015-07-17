@@ -169,8 +169,9 @@ Given below are the LMPs used by CP.
 |    LPM4      |    CPU off<br>Interrupts on<br>timerB off (SMCLK off)<br>timerA off (ACLK off)    |    MP is off &   Charger not plugged                                               |    Main loop      |    Power switch On    |
 
 ## 10. BEEP CODES
+[BEEP code lookup](https://github.com/b2gdev/MSP430-CCS/wiki/Beep-code-lookup)
 
-## NOTES
+### NOTES
 * Power status of MP is traced using status variableCC_Pwr_Status. Same status variable is used for power updates of BRD. Power statuses are listed below
   * Active
   * Middle
