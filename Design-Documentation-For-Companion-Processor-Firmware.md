@@ -59,7 +59,6 @@ This section contains the major tasks that are carried out at the very beginning
 |    BAT_LEVEL_WEAK                                |    3.1                |    3.3            |
 |    BAT_LEVEL_GOOD                                |    3.3                |    4.15           |
 |    BAT_FULL (Function returns BAT_LEVEL_GOOD)    |    4.15               |    -              |
-
 10. Select action according to battery level
 11. 3 Medium beeps
 12. Wait in low power mode 4 until the charger is detected (CP_VBUS_OTG_DET == FALSE)
