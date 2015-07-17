@@ -166,4 +166,4 @@ Given below are the LMPs used by CP.
 |    Active    |    CPU on   Interrupts on   timerB on (SMCLK on)   timer A on (ACLK on)        |    N/A                                                                             |    N/A            |    N/A                |
 |    LMP1      |    CPU off   Interrupts on   timerB on (SMCLK on)   timerA on (ACLK on)        |    MP is suspend &   Power switch is on                                            |    Main loop      |    TimerB             |
 |    LMP3      |    CPU off   Interrupts on   timerB off (SMCLK off)   timerA on (ACLK on)      |    MP is suspend &   Power switch is off   Or   MP is off&   Charger is plugged    |    Main loop      |    Power switch On    |
-|    LPM4      |    CPU off   Interrupts on   timerB off (SMCLK off)   timerA off (ACLK off)    |    MP is off&   Charger not plugged                                                |    Main loop      |    Power switch On    |
+|    LPM4      |    CPU off   Interrupts on   timerB off (SMCLK off)   timerA off (ACLK off)    |    MP is off &   Charger not plugged                                               |    Main loop      |    Power switch On    |
