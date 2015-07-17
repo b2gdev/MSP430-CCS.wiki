@@ -36,13 +36,26 @@ In addition to these ADC module uses an internal ADC oscillator
 ## 2. START SEQUENCE
 This section contains the major tasks that are carried out at the very beginning (Tasks carried out in cp_main.c). 
 
-Execution Follow:
+****Execution Flow:
 
-1.	Enable both power supplies for the companion processor (CP_BATPWR_nEN = 0;  CP_USBPWR_nEN = 0;)
- 
-2.	Switch off the main power switches (CP_PWR_nEN = 1;)
- 
+1. Enable both power supplies for the companion processor (CP_BATPWR_nEN = 0;  CP_USBPWR_nEN = 0;)
+![](https://03157cf9e2cb3689f9db95dc8161062874a021a5.googledrive.com/secure/ACc40b3Ft85h8kqR06LRrpFQxeX1y_5FfXCjv210MLEtAU0m4m76u5gf95IjewZODi5d9a4eyNwOWCRpg6D2cDZRQ-1WNkGa-qud491_xun0m27UJ5OpinhRDaviEyPFypqN3VtMgpCIHkhJUAI_EhVQ5-T0ymS4uFrQi_OGUIFDnZDZRVyC1NrketKvL5CFrb5dCQ2bYV4ZPIIh6LaNZzPWwi5ft3bEw18dx5KYeqZU1MQd8K5fxsUrPdMUpZhduuLXxV5mIZeXeJIq-VWAsc0bbgCcX06jx2CWW4PAjRd3CkRxUKuxd5gH6EnhEzMwIANszc6whlnoaTBKXl0kHayTUGtEsL1PJyRacU92rpZkI4J7lvuFSSzmWEB176eEHhzl4USsko_IYJsL7VLxHLkVH_HtwSwiEYsxw9X4WBZJjrehn7sJPdq30Jgj-reqL6rS1t2YE0uzipLBNZgBBDYYK0r0fYUQI2OIXbmFMkD25AS-NmbJUFKhy9C3QXWZ3jxqyL8vMJWDefWZpuaXIUNOwuQtEgFr1NaCJ731sm31gAO44fl7cPVnoc4Qf0H8nguYFln6PX_U/host/0B-vV81AxHSyffjBqdUkxQjZaMFA2V0NTMnZXbUE4dXdYNTZVMUlZVHRWQlFfRW5LY3p4NVk/Step1.png)
+2. Switch off the main power switches (CP_PWR_nEN = 1;)
+![](https://03157cf9e2cb3689f9db95dc8161062874a021a5.googledrive.com/secure/ACc40b3Ft85h8kqR06LRrpFQxeX1y_5FfXCjv210MLEtAU0m4m76u5gf95IjewZODi5d9a4eyNwOWCRpg6D2cDZRQ-1WNkGa-qud491_xun0m27UJ5OpinhRDaviEyPFypqN3VtMgpCIHkhJUAI_EhVQ5-T0ymS4uFrQi_OGUIFDnZDZRVyC1NrketKvL5CFrb5dCQ2bYV4ZPIIh6LaNZzPWwi5ft3bEw18dx5KYeqZU1MQd8K5fxsUrPdMUpZhduuLXxV5mIZeXeJIq-VWAsc0bbgCcX06jx2CWW4PAjRd3CkRxUKuxd5gH6EnhEzMwIANszc6whlnoaTBKXl0kHayTUGtEsL1PJyRacU92rpZkI4J7lvuFSSzmWEB176eEHhzl4USsko_IYJsL7VLxHLkVH_HtwSwiEYsxw9X4WBZJjrehn7sJPdq30Jgj-reqL6rS1t2YE0uzipLBNZgBBDYYK0r0fYUQI2OIXbmFMkD25AS-NmbJUFKhy9C3QXWZ3jxqyL8vMJWDefWZpuaXIUNOwuQtEgFr1NaCJ731sm31gAO44fl7cPVnoc4Qf0H8nguYFln6PX_U/host/0B-vV81AxHSyffjBqdUkxQjZaMFA2V0NTMnZXbUE4dXdYNTZVMUlZVHRWQlFfRW5LY3p4NVk/Step2.png)
+3. Initialize MP power status to off
+4. Initialize System Status = false, GPIO stable = false
+5. Connect USB switch to TPS65950 (CP_USBOTG_S = 0;)
+![](https://03157cf9e2cb3689f9db95dc8161062874a021a5.googledrive.com/secure/ACc40b3Ft85h8kqR06LRrpFQxeX1y_5FfXCjv210MLEtAU0m4m76u5gf95IjewZODi5d9a4eyNwOWCRpg6D2cDZRQ-1WNkGa-qud491_xun0m27UJ5OpinhRDaviEyPFypqN3VtMgpCIHkhJUAI_EhVQ5-T0ymS4uFrQi_OGUIFDnZDZRVyC1NrketKvL5CFrb5dCQ2bYV4ZPIIh6LaNZzPWwi5ft3bEw18dx5KYeqZU1MQd8K5fxsUrPdMUpZhduuLXxV5mIZeXeJIq-VWAsc0bbgCcX06jx2CWW4PAjRd3CkRxUKuxd5gH6EnhEzMwIANszc6whlnoaTBKXl0kHayTUGtEsL1PJyRacU92rpZkI4J7lvuFSSzmWEB176eEHhzl4USsko_IYJsL7VLxHLkVH_HtwSwiEYsxw9X4WBZJjrehn7sJPdq30Jgj-reqL6rS1t2YE0uzipLBNZgBBDYYK0r0fYUQI2OIXbmFMkD25AS-NmbJUFKhy9C3QXWZ3jxqyL8vMJWDefWZpuaXIUNOwuQtEgFr1NaCJ731sm31gAO44fl7cPVnoc4Qf0H8nguYFln6PX_U/host/0B-vV81AxHSyffjBqdUkxQjZaMFA2V0NTMnZXbUE4dXdYNTZVMUlZVHRWQlFfRW5LY3p4NVk/Step5.png)
+6. Init ADC
+7. Long beep sound
+8. Init timerA
+9. Get battery level depending on battery voltage
 
-3.	Initialize MP power status to off
-4.	Initialize System Status = false, GPIO stable = false
-5.	Connect USB switch to TPS65950 (CP_USBOTG_S = 0;)
+|    Level                                         |    Limits   (Volt)                        |
+|--------------------------------------------------|-----------------------|-------------------|
+|                                                  |    Low   (>)          |    High   (<=)    |
+|    BAT_LEVEL_SHORT_CCT                           |    -                  |    2.7            |
+|    BAT_LEVEL_DEAD                                |    2.7                |    3.1            |
+|    BAT_LEVEL_WEAK                                |    3.1                |    3.3            |
+|    BAT_LEVEL_GOOD                                |    3.3                |    4.15           |
+|    BAT_FULL (Function returns BAT_LEVEL_GOOD)    |    4.15               |    -              |
