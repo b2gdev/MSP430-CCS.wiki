@@ -23,13 +23,15 @@ The objective of this document is to give a high level overview about the firmwa
 ## 1. CLOCK SETUP
 
 There are two clock sources for CP.
+
     * DCOCLK uses an internal oscillator is configured to 16MHz
     * LFXT1CLK uses externally plugged 32768Hz oscillator
 
 The above two sources run three clock signals
-   * MCLK : Sourced by DCOCLK and drives the CPU
-   * SMCLK : Sourced by DCOCLK and drives timerB and I2C modules
-   * ACLK : Sourced by LFXT1CLK and drives timerA andbuzzer
+
+    * MCLK : Sourced by DCOCLK and drives the CPU
+    * SMCLK : Sourced by DCOCLK and drives timerB and I2C modules
+    * ACLK : Sourced by LFXT1CLK and drives timerA andbuzzer
 
 In addition to these ADC module uses an internal ADC oscillator
 
@@ -64,6 +66,15 @@ Execution Flow:
 |    BAT_FULL (Function returns BAT_LEVEL_GOOD)    |    4.15               |    -              |
 
     10. Select action according to battery level
+
+|           Level           |        Action       |
+|:-------------------------:|:-------------------:|
+|    BAT_LEVEL_SHORT_CCT    |    Go to step 11    |
+|    BAT_LEVEL_DEAD         |    Go to step 11    |
+|    BAT_LEVEL_WEAK         |    Go to step 11    |
+|    BAT_LEVEL_GOOD         |    Go to step 13    |
+|    BAT_FULL               |    Go to step 13    |
+
     11. 3 Medium beeps
     12. Wait in low power mode 4 until the charger is detected (CP_VBUS_OTG_DET == FALSE)
     13. Enable charger section option 1 and 2(CP_CHRG_PWRON = 1;)
