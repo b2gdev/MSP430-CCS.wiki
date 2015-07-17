@@ -9,7 +9,7 @@ The objective of this document is to give a high level overview about the firmwa
 7. Power switch interrupt
 8. Charger detect interrupt
 9. Low power modes
-[10. BEEP CODES](## 10. BEEP CODES) 
+[10. BEEP CODES](#10-beep-codes) 
 
 ## ABBREVIATIONS USED
 * CP :- Companion processor
