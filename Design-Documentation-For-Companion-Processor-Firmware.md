@@ -138,13 +138,15 @@ SPI commands that are received from MP are buffered to SPI_1_ReceiveBuffer at SP
 |    Get keypad status      |    Send KEYPAD_MainKeys<br>BRD_CursorKeysBlock_1<br>BRD_CursorKeysBlock_2  |    0x0C      |
 |    Write to display       |    Write to BRD, Send ACK                                                  |    0x01      |
 |    Get charger status     |    Send fuel gauge status                                                  |    0x06      |
-|    Power status update    |    Update Pwr_CC_Pwr_Status_Update, Send ACK                               |    0x01      |
+|    Power status update    |    Update Pwr_CC_Pwr_Status_Update<br>Send ACK                             |    0x01      |
 
 In addition to these commands if SPI statemachine is not in the middle of a communication (rx_state == RX_STATE_STX1 and transmitter buffer is empty) and BRD cursor key or keypad key is pressed (KEYPAD_KeyChange == TRUE || BRD_KeyChange == TRUE)packet 0x0C is sent to MP.This packet is not sent on the following events.
 * Power switch toggle
 * Shutdown combination press
 * Reset combination press
+
 This routine is handled by Cmd_TxCommandProcess which is called by the main loop.
+
 Commands that are necessary to be sent to MP are buffered to SPI_1_TransmitBuffer. Those buffered commands are handled by SPI_TxIsr interrupt service routine.
 
 ## 7. POWER SWITCH INTERRUPT
