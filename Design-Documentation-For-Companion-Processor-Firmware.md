@@ -86,7 +86,6 @@ This section contains the major tasks that are carried out at the very beginning
 20. Main loop
 
 ### MAIN LOOP
-
     ![](https://drive.google.com/uc?id=0B-vV81AxHSyfN0ktUWRsbnlNS1U)
 
 ## 3. OMAP STATUS PINS
