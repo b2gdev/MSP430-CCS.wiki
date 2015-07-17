@@ -145,3 +145,25 @@ In addition to these commands if SPI statemachine is not in the middle of a comm
 * Reset combination press
 This routine is handled by Cmd_TxCommandProcess which is called by the main loop.
 Commands that are necessary to be sent to MP are buffered to SPI_1_TransmitBuffer. Those buffered commands are handled by SPI_TxIsr interrupt service routine.
+
+## 7. POWER SWITCH INTERRUPT
+Power switch interrupt is defined on both falling and rising edges of the power switch pin (Switch on to off and off to on transitions). Delay of 200ms is added to avoid switch bounce. Functions of the power switch interrupt are described below.
+
+|    Situation                                                 |    Actions                                                               |
+|--------------------------------------------------------------|--------------------------------------------------------------------------|
+|    MP power status is not active &   Off to On transition    |    Exit LPM   Send 100ms pulse to TP   Beep if MP power status is off    |
+|    MP power status is active &   On to Off transition        |    Exit LPM   Send 100ms pulse to TP                                     |
+|    MP power status is suspend &   On to Off transition       |    Exit LPM                                                              |
+
+## 8. CHARGER DETECT INTERRUPT
+Charger detect interrupt is defined on both falling and rising edges (Charger plugged and unplugged). This interrupt takes CP away from LPMs. Charger detect interrupt puts system status to False when MP is off. This is done to run the main loop once again and to put back to correct LPM.
+
+## 9. LOW POWER MODES
+Given below are the LMPs used by CP.
+
+|    LMP       |    Functionalities                                                             |    State used                                                                     |    Entry point    |    Exit point         |
+|--------------|--------------------------------------------------------------------------------|-----------------------------------------------------------------------------------|-------------------|-----------------------|
+|    Active    |    CPU on   Interrupts on   timerB on (SMCLK on)   timer A on (ACLK on)        |    N/A                                                                            |    N/A            |    N/A                |
+|    LMP1      |    CPU off   Interrupts on   timerB on (SMCLK on)   timerA on (ACLK on)        |    MP is suspend&   Power switch is on                                            |    Main loop      |    TimerB             |
+|    LMP3      |    CPU off   Interrupts on   timerB off (SMCLK off)   timerA on (ACLK on)      |    MP is suspend&   Power switch is off   Or   MP is off&   Charger is plugged    |    Main loop      |    Power switch On    |
+|    LPM4      |    CPU off   Interrupts on   timerB off (SMCLK off)   timerA off (ACLK off)    |    MP is off&   Charger not plugged                                               |    Main loop      |    Power switch On    |
