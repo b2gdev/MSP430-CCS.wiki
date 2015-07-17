@@ -1,14 +1,23 @@
 The objective of this document is to give a high level overview about the firmware of the companion processor. This document has been organized under the following key topics.
 
 [1. Clock setup](#1-clock-setup)
+
 [2. Start Sequence](#2-start-sequence)
+
 [3. OMAP status pins](#3-omap-status-pins)
+
 [4. TimerA functions](#4-timera-functions)
+
 [5. TimerB functions](#5-timerb-functions)
+
 [6. SPI command processing](#6-spi-command-processing)
+
 [7. Power switch interrupt](#7-power-switch-interrupt)
+
 [8. Charger detect interrupt](#8-charger-detect-interrupt)
+
 [9. Low power modes](#9-low-power-modes)
+
 [10. BEEP CODES](#10-beep-codes) 
 
 ## ABBREVIATIONS USED
