@@ -113,6 +113,7 @@ TimerA interrupt runs at every 8 sec. Major function of this timer is handling c
 TimerBruns at every 4ms. Clock is maintained by TmrB_Heartbeat variable. Time is tracked by time_stamp_start variable. Main function of TimerB is reading Braille keypad.
 ### READING BRAILLE KEYPAD
 Braille keypad is read by TimerB. At every two runs of TimerB (8 ms), keypad is scanned in the following order
+
 1. Read all 9 Braille keys when MP is not off  and PWR_SW is on
 2. Read row 0 - Volume up, Volume Down, except on the following cases
 --a. MP is off
