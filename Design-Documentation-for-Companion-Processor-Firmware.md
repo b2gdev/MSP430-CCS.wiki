@@ -96,7 +96,7 @@ This section contains the major tasks that are carried out at the very beginning
 
 ### MAIN LOOP
 
-    ![](https://drive.google.com/uc?id=0B-vV81AxHSyfN0ktUWRsbnlNS1U)
+![](https://drive.google.com/uc?id=0B-vV81AxHSyfN0ktUWRsbnlNS1U)
 
 ## 3. OMAP STATUS PINS
 Two pins are used to identify the status of the MP
