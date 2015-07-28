@@ -70,25 +70,25 @@ This section contains the major tasks that are carried out at the very beginning
     |    BAT_LEVEL_WEAK                                |    3.1                |    3.3            |
     |    BAT_LEVEL_GOOD                                |    3.3                |    4.15           |
     |    BAT_FULL (Function returns BAT_LEVEL_GOOD)    |    4.15               |    -              |
-10. Select action according to battery level
+10. Configure power switch interrupts
+11. Select action according to battery level
 
 
     |           Level           |        Action       |
     |---------------------------|---------------------|
-    |    BAT_LEVEL_SHORT_CCT    |    Go to step 11    |
-    |    BAT_LEVEL_DEAD         |    Go to step 11    |
-    |    BAT_LEVEL_WEAK         |    Go to step 11    |
+    |    BAT_LEVEL_SHORT_CCT    |    Go to step 12    |
+    |    BAT_LEVEL_DEAD         |    Go to step 12    |
+    |    BAT_LEVEL_WEAK         |    Go to step 12    |
     |    BAT_LEVEL_GOOD         |    Go to step 13    |
     |    BAT_FULL               |    Go to step 13    |
-11. 3 Medium beeps
 12. Wait in low power mode 4 until the charger is detected (CP_VBUS_OTG_DET == FALSE)
 13. Enable charger section option 1 and 2(CP_CHRG_PWRON = 1;)
     ![](https://drive.google.com/uc?id=0B-vV81AxHSyfbksxNmZ4Ym1tOGs)
-14. Configure power switch interrupts
+14. Init timerB, keypad
 15. Wait for power switch Off to On transition
 16. Medium length beep sound
 17. Switch on the main power switches (Android boot-up starts)
-18. Init timerB, keypad, BRD
+18. Init BRD
 19. Enable 3.3V to 1.8V level translators (P8.5 of CP)
 
     ![](https://drive.google.com/uc?id=0B-vV81AxHSyfUm50VU9xeWFWd3M)
@@ -139,6 +139,8 @@ TP power on pin (CC_CP_PWRON) is also handled by TimerB. Other than on power swi
 * 1s pulse on shutdown menu combination press
 * 8s pulse on restart combination press
 
+CP_STATUS_1 is used to go to the recovery mode during boot-up. If volume down is pressed CP_STATUS_1 is set high. During a boot-up MP reads CP_STATUS_1 and boot to recovery mode if it is high.
+
 ## 6. SPI COMMAND PROCESSING
 SPI commands that are received from MP are buffered to SPI_1_ReceiveBuffer at SPI_RxIsr interrupt routine.  Processing of MP SPI commands are done by Cmd_RxCommandProcess which is called by the main loop. After receiving a full command, reply for the command is buffered to SPI_1_TransmitBuffer and high to low transition is sent through CP_INT to MP to indicate that the reply is available. Received SPI commands and the actions are listed below.
 
@@ -162,11 +164,12 @@ Commands that are necessary to be sent to MP are buffered to SPI_1_TransmitBuffe
 ## 7. POWER SWITCH INTERRUPT
 Power switch interrupt is defined on both falling and rising edges of the power switch pin (Switch on to off and off to on transitions). Delay of 200ms is added to avoid switch bounce. Functions of the power switch interrupt are described below.
 
-|    Situation                                                 |    Actions                                                               |
-|--------------------------------------------------------------|--------------------------------------------------------------------------|
-|    MP power status is not active &   Off to On transition    |    Exit LPM<br>Send 100ms pulse to TP<br>Beep if MP power status is off    |
-|    MP power status is active &   On to Off transition        |    Exit LPM<br>Send 100ms pulse to TP                                     |
-|    MP power status is suspend &   On to Off transition       |    Exit LPM                                                              |
+|    Situation                                                                              |    Actions                                                               |
+|-------------------------------------------------------------------------------------------|--------------------------------------------------------------------------|
+|    MP power status is off &   Off to On transition & Battery not good                     |    3 medium BEEPS                                                        |
+|    MP power status is not active &   Off to On transition & Except on the previous case   |    Exit LPM<br>Send 100ms pulse to TP<br>Beep if MP power status is off  |
+|    MP power status is active &   On to Off transition                                     |    Exit LPM<br>Send 100ms pulse to TP                                    |
+|    MP power status is suspend &   On to Off transition                                    |    Exit LPM                                                              |
 
 ## 8. CHARGER DETECT INTERRUPT
 Charger detect interrupt is defined on both falling and rising edges (Charger plugged and unplugged). This interrupt takes CP away from LPMs. Charger detect interrupt puts system status to False when MP is off. This is done to run the main loop once again and to put back to correct LPM.
