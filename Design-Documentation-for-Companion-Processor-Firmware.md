@@ -86,7 +86,7 @@ This section contains the major tasks that are carried out at the very beginning
     ![](https://drive.google.com/uc?id=0B-vV81AxHSyfbksxNmZ4Ym1tOGs)
 14. Init timerB, keypad
 15. Wait for power switch Off to On transition
-16. Medium length beep sound
+16. Short beep sound
 17. Switch on the main power switches (Android boot-up starts)
 18. Init BRD
 19. Enable 3.3V to 1.8V level translators (P8.5 of CP)
@@ -96,7 +96,7 @@ This section contains the major tasks that are carried out at the very beginning
 
 ### MAIN LOOP
 
-![](https://drive.google.com/uc?id=0B-vV81AxHSyfN0ktUWRsbnlNS1U)
+![](https://drive.google.com/uc?id=0B-vV81AxHSyfUnZGRE1HaWdSN1E)
 
 ## 3. OMAP STATUS PINS
 Two pins are used to identify the status of the MP
@@ -115,10 +115,10 @@ Two pins are used to identify the status of the MP
 ## 4. TIMERA FUNCTIONS
 TimerA interrupt runs at every 8 sec. Major function of this timer is handling charging, therefore it depends on the charger option used on the board.
 * Charger option 1 - BQ24150A
-![](https://drive.google.com/uc?id=0B-vV81AxHSyfN3NtbjA1enpPckU)
+![](https://drive.google.com/uc?id=0B-vV81AxHSyfeXg4U3pueEVJam8)
 
 * Charger option 2 - BQ24160
-![](https://drive.google.com/uc?id=0B-vV81AxHSyfQjdaOUdrY1phZkU)
+![](https://drive.google.com/uc?id=0B-vV81AxHSyfRW5MV3NRTjN2N0k)
 
 ## 5. TIMERB FUNCTIONS
 TimerBruns at every 4ms. Clock is maintained by TmrB_Heartbeat variable. Time is tracked by time_stamp_start variable. Main function of TimerB is reading Braille keypad.
@@ -166,7 +166,7 @@ Power switch interrupt is defined on both falling and rising edges of the power 
 
 |    Situation                                                                              |    Actions                                                               |
 |-------------------------------------------------------------------------------------------|--------------------------------------------------------------------------|
-|    MP power status is off &   Off to On transition & Battery not good                     |    3 medium BEEPS                                                        |
+|    MP power status is off &   Off to On transition & Battery not good                     |    3 short BEEPS                                                        |
 |    MP power status is not active &   Off to On transition & Except on the previous case   |    Exit LPM<br>Send 100ms pulse to TP<br>Beep if MP power status is off  |
 |    MP power status is active &   On to Off transition                                     |    Exit LPM<br>Send 100ms pulse to TP                                    |
 |    MP power status is suspend &   On to Off transition                                    |    Exit LPM                                                              |
