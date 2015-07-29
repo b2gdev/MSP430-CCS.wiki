@@ -118,7 +118,7 @@ TimerA interrupt runs at every 8 sec. Major function of this timer is handling c
 ![](https://drive.google.com/uc?id=0B-vV81AxHSyfeXg4U3pueEVJam8)
 
 * Charger option 2 - BQ24160
-![](https://drive.google.com/uc?id=0B-vV81AxHSyfRW5MV3NRTjN2N0k)
+![](https://drive.google.com/uc?id=0B-vV81AxHSyfSlZ3aTNWeDNIaVU)
 
 ## 5. TIMERB FUNCTIONS
 TimerBruns at every 4ms. Clock is maintained by TmrB_Heartbeat variable. Time is tracked by time_stamp_start variable. Main function of TimerB is reading Braille keypad.
