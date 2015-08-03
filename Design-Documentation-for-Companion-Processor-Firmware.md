@@ -137,7 +137,7 @@ Braille keypad is read by TimerB. At every two runs of TimerB (8 ms), keypad is 
 In order to get a valid key, keys are sampled (buffered) at every read of Braille keypad. Buffer is analyzedafter filling it to check weather a key is really pressed.If a certain key is present in the buffer for more than 75% of the entries it is taken as a valid key(If all keys are pressed it is not taken as a valid key).
 TP power on pin (CC_CP_PWRON) is also handled by TimerB. Other than on power switch toggle, pulses are sent to TP power on (CC_CP_PWRON) pin on the instances mentioned below (When keypad is active).
 * 1s pulse on shutdown menu combination press
-* 8s pulse on restart combination press
+* 8s pulse on MP reset combination press
 
 CP_STATUS_1 is used to go to the recovery mode during boot-up. If volume down is pressed CP_STATUS_1 is set high. During a boot-up MP reads CP_STATUS_1 and boot to recovery mode if it is high.
 
@@ -146,16 +146,17 @@ SPI commands that are received from MP are buffered to SPI_1_ReceiveBuffer at SP
 
 |    Command                |    Actions                                                                 |    Packet    |
 |---------------------------|----------------------------------------------------------------------------|--------------|
-|    MSP430 get status      |    Send Firmware version                                                   |    0x04      |
-|    Get keypad status      |    Send KEYPAD_MainKeys<br>BRD_CursorKeysBlock_1<br>BRD_CursorKeysBlock_2  |    0x0C      |
-|    Write to display       |    Write to BRD, Send ACK                                                  |    0x01      |
-|    Get charger status     |    Send fuel gauge status                                                  |    0x06      |
-|    Power status update    |    Update Pwr_CC_Pwr_Status_Update<br>Send ACK                             |    0x01      |
+|    MSP430 get status      |    Send Firmware version                                                   |    0x0101    |
+|    Get keypad status      |    Send KEYPAD_MainKeys<br>BRD_CursorKeysBlock_1<br>BRD_CursorKeysBlock_2  |    0x0201    |
+|    Display ON / OFF       |    Enable /Disable BRD, Send ACK                                           |    0x0301    |
+|    Write to display       |    Write to BRD, Send ACK                                                  |    0x0302    |
+|    Get charger status     |    Send fuel gauge status                                                  |    0x0401    |
+|    Power status update    |    Update Pwr_CC_Pwr_Status_Update<br>Send ACK                             |    0x0501    |
 
 In addition to these commands if SPI statemachine is not in the middle of a communication (rx_state == RX_STATE_STX1 and transmitter buffer is empty) and BRD cursor key or keypad key is pressed (KEYPAD_KeyChange == TRUE || BRD_KeyChange == TRUE)packet 0x0C is sent to MP.This packet is not sent on the following events.
 * Power switch toggle
 * Shutdown combination press
-* Reset combination press
+* MP reset combination press
 
 This routine is handled by Cmd_TxCommandProcess which is called by the main loop.
 
