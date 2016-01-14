@@ -33,11 +33,13 @@ These are the steps carried out in the process of firmware updating. These steps
 
 [2. Verify the downloaded update](#2-verify-the-downloaded-update)
 
-[3. Copy code data to their respective locations](#3-copy-code-data-to-their-respective-locations)
+[3. Restart or shutdown Android](#3-restart-or-shutdown-android)
 
-[4. Verify whether the code data is copied properly](#4-verify-whether-the-code-data-is-copied-properly)
+[4 Copy code data to their respective locations](#4-copy-code-data-to-their-respective-locations)
 
-[5. Reset MSP430](#5-reset-msp430)
+[5. Verify whether the code data is copied properly](#5-verify-whether-the-code-data-is-copied-properly)
+
+[6. Reset MSP430](#6-reset-msp430)
 
 #### 1. Download the update from Android to MSP430
 
@@ -46,7 +48,9 @@ Firmware update is acquired from Android (Main processor - DM3730) and saved to 
 1. Agent in Android
 
     The agent in Android reads and verifies the code data file (*.cpmem) and sends code data packet by packet to MSP430.         In addition to this, agent reads the currently available base code version through CP430_CORE_GET_ALL_FW_VERSIONS ioctl and embed the reset address of the base code replacing the reset address from the code data file. Agent code is available in GitHub repository https://github.com/b2gdev/MSP430-Tools. Given below are the details of the agent.
+
     Agent name: - cp430_fw_updater
+    
     To invoke the agent from the command prompt: - cp430_fw_updater [code data file (.cpmem) path] [base code reset address XML file path]
 2. Packet protocol
 
@@ -54,7 +58,7 @@ Firmware update is acquired from Android (Main processor - DM3730) and saved to 
 
     * Code data packets
 
-    Contains code data. One such packet contains data for one MSP430 segment. Size of a code data packet is 513 bytes. If one code data packet fails whole segment is erased from MSP430 code memory and packet is transferred again. Code data packet is shown in the figure below.
+    Contains actual code data. One such packet contains data for one MSP430 segment. Size of a code data packet is 513 bytes. If one code data packet fails whole segment is erased from MSP430 code memory and packet is transferred again. Code data packet is shown in the figure below.
 
     ![](https://github.com/b2gdev/MSP430-CCS/wiki/ResourcesFWUpdate/Pics/SegmentData.png)
 
@@ -91,22 +95,27 @@ Code downloading path is shown in the figure below
 #### 2. Verify the downloaded update
 Since metadata and code data is saved in their respective locations check-sum algorithm is run through the acquired code data and check-sums are compared against the check-sums stored in the metadata segment.
 
-#### 3. Copy code data to their respective locations
+#### 3. Restart or shutdown Android
+When Android is restarted or shutdown after downloading a valid firmware update, global interrupts will be disabled. Therefore the keypad functionality, charging function, braille display updating via Android will not be functional. Braille display will print the text "Updating Firmware". Code data copying is started.
+
+#### 4. Copy code data to their respective locations
 An issue occurs when copying code data. MSP430 runs its program code from flash memory. Therefore the function that is used to copy code data is also updated when copying code resulting an unpredictable behavior. In order to address with this situation function that is used to copy code data is written to RAM and executed from RAM. This is done in the following form
+
 1. An area is reserved in the flash memory (COPYFUNC) and in the RAM (COPYFUNC_RAM) for the function that is used to copy downloaded data. A section (.copyf) is prepared which is located at COPYFUNC and run form COPYFUNC_RAM. This is configured from the linker configuration file lnk_msp430f2418.cmd (TI compiler) or msp430f2418.ld (GNU compiler)
 2. Place the function that is used to copy code data in the prepared section. Therefore it is located in the COPYFUNC and run from COPYFUNC_RAM
 3. Copy the function from COPYFUNC to COPYFUNC_RAM (We need this step because we are not using the IAR embedded workbench)
 4. Execute the function from RAM
 
 There are certain essential properties in the function that is used to copy code.
+
 1. Function should not call any other function. If such function is called it should be located in COPYFUNC_RAM.
 2. Function should not use any absolute address in the code memory. (goto statements should be avoided)
 
-#### 4. Verify whether the code data is copied properly
+#### 5. Verify whether the code data is copied properly
 Once a code section is copied, check-sum is calculated for the copied section and it is compared against the check-sum saved in metadata. If it is not matching that section is written again. If check-sum is still failing after 5 tires writing is aborted and power up clear (PUC) is called. If all sections are properly copied flag that is used to auto start Android is set. Then PUC is called. Verification functionality is also added to the function that is copied to RAM.
 
-#### 5. Reset MSP430
-No matter whether all section are properly copied or not, power up clear (PUC) is called through the watch dog timer module after verification step. This PUC reset will cause a reset for the whole system. If all sections are written properly auto start flag is set, Android will automatically start again. But if any of the sections fail Android will not start automatically.
+#### 6. Reset MSP430
+No matter whether all sections were properly copied or not, power up clear (PUC) is called through the watch dog timer module after verification step. This PUC reset will cause a reset for the whole system. If all sections are written properly auto start flag is set, Android will automatically start again. But if any of the sections fail Android will not start automatically.
 
 ### Firmware updating flow chart
 
