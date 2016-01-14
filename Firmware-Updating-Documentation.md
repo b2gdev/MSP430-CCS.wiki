@@ -1,5 +1,3 @@
-## Firmware Updating Documentation
-
 ### Fail safe setup
 If firmware updating fails it is not possible to go back to the old code since the old code data is replaced with new data. In order to address this issue another code called the base code is placed in a separate area of the code memory. If a firmware update fails the base code will run. Therefore the system is safe if a firmware update fails.
 
