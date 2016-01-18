@@ -7,11 +7,11 @@ The buzzer’s beeps will be audible during normal operations. Beeps are categor
 
     | Beep Type | Possible Scenarios |
     |----------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-    | 1 short beep | 100ms beep - Boot-up after a shut down<br>100ms beep - After switch Off-On transition after a hardware reset |
+    | 1 short beep | 100ms beep - Android is starting |
     | 1 long beep | 1s beep after a hardware reset |
     | 2 short beeps | Two 100ms beeps - Kernel initialized  |
     | 2 medium beeps | Two 500ms beeps - Charging done (Charger Option 2)   |
-    | 3 short beeps | Three 100ms beeps - Weak battery condition noted at switch-on |
+    | 3 short beeps | Three 100ms beeps - Weak battery condition noted at Android start |
     | 4 long beeps | Four 1s beeps - MP is about to reset |
 2. Debug beeps - Beeps available for debugging are disabled by  default.  If  needed,  they  need  to  be  enabled  at  compile  time  via  “#define  ENABLE_CHRG_TONE”  in  the cp_timer_a.h file. Charger related beep codes are specific to the charger that is being used (Charger option 1 or 2). Debug beeps are listed in the table below.
 
