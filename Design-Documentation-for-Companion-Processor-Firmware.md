@@ -1,4 +1,4 @@
-The objective of this document is to give a high level overview about the firmware of the companion processor. Two codes are placed in MSP430 program memory to cater with firmware updating process. 
+The objective of this document is to give a high level overview about the firmware of the companion processor. Two codes are placed in MSP430 program memory to support the over-the-air firmware updating feature. 
 
 * Base code
 * Running code
