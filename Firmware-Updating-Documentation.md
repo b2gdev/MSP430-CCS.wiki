@@ -29,7 +29,7 @@ Code memory and RAM are split into sections as per the table below.
 ### Process
 These are the steps carried out in the process of firmware updating. These steps are described in this documentation
 
-[1. Copy the update from the Android user-space to MSP430](#1-copy-the-update-from-the-android-user-space-to-msp430)
+[1. Copy the update from the Android user-space to MSP430](#1-copy-the-update-from-the-android-user-space-msp430)
 
 [2. Verify the downloaded update](#2-verify-the-downloaded-update)
 
